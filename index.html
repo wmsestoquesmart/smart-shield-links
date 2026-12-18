@@ -214,8 +214,8 @@ form{margin-top:24px;display:grid;gap:18px}
     </ul>    <h2>Para que usamos</h2>
     <p>Os dados do banco de talentos servem só para avaliar seu perfil e falar com você sobre oportunidades de trabalho na Smart Shield. Não vendemos seus dados e não os repassamos a terceiros para fins comerciais.</p>    <h2>Base legal</h2>
     <p>Tratamos esses dados com o seu consentimento, dado ao marcar a autorização antes de enviar o formulário (art. 7º, inciso I, da Lei 13.709/2018, a LGPD).</p>    <h2>Onde os dados ficam</h2>
-    <p>Os dados ficam num banco de dados da Smart Shield no Supabase, e os currículos numa pasta privada do mesmo serviço. Só a equipe de recrutamento, com login e senha, tem acesso. O Supabase presta o serviço de armazenamento e pode guardar os dados em servidores fora do Brasil.</p>    <h2>Por quanto tempo</h2>
-    <p>Guardamos os dados por até 24 meses a partir do envio ou até você pedir a exclusão, o que acontecer primeiro. Depois disso, apagamos o seu cadastro e o currículo.</p>    <h2>Seus direitos</h2>
+    <p>Os dados ficam em dois lugares da Smart Shield: num banco de dados no Supabase, com os currículos numa pasta privada do mesmo serviço, e numa planilha e numa pasta no Google Drive. Só a equipe de recrutamento, com login e senha, tem acesso. O Supabase e o Google prestam o serviço de armazenamento e podem guardar os dados em servidores fora do Brasil.</p>    <h2>Por quanto tempo</h2>
+    <p>Guardamos os dados por até 24 meses a partir do envio ou até você pedir a exclusão, o que acontecer primeiro. Depois disso, apagamos o seu cadastro e o currículo dos dois lugares.</p>    <h2>Seus direitos</h2>
     <p>Você pode, a qualquer momento, confirmar se temos dados seus, acessar, corrigir, apagar ou levar seus dados para outro lugar, e retirar o seu consentimento. Basta escrever para <a href="mailto:contato@smartshield.com.br">contato@smartshield.com.br</a>. Você também pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD).</p>    <h2>Cookies</h2>
     <p>Esta página não usa cookies de rastreamento, de análise ou de publicidade. Para exibir o texto, ela carrega fontes do Google Fonts, e nesse momento o Google recebe o endereço de internet (IP) do seu aparelho. Quando você fecha o aviso de cookies, o seu navegador guarda só essa escolha, no próprio aparelho, para não mostrar o aviso de novo.</p>    <h2>Segurança</h2>
     <p>O formulário é enviado por conexão criptografada (HTTPS), e só a equipe responsável, com login e senha, tem acesso aos cadastros e aos currículos.</p>    <h2>Mudanças nesta política</h2>
@@ -237,11 +237,13 @@ const LINKS={
   instagram:'https://www.instagram.com/smartshieldd/',
   tiktok:''
 };
-/* ONDE O FORMULÁRIO DO BANCO DE TALENTOS É GUARDADO (Supabase da Smart Shield).
-   Cada candidato vira uma linha na tabela "talentos" e o currículo vai para a pasta privada "curriculos".
-   Projeto smartcut, em São Paulo. A equipe vê tudo em /painel/. Deixe ENVIO vazio para a versão de teste (valida, mas não envia nada). */
+/* ONDE O FORMULÁRIO DO BANCO DE TALENTOS É GUARDADO. Vai para os dois lugares ao mesmo tempo:
+   1) Supabase (projeto smartcut, São Paulo): tabela "talentos" + pasta privada "curriculos". A equipe vê tudo em /painel/.
+   2) Planilha do Google: o script (termina em /exec) grava uma linha na planilha e o currículo no Drive.
+   Basta um dos dois funcionar para o candidato ver "Recebemos seus dados". Deixe os dois vazios para a versão de teste. */
 const ENVIO='https://jfpqiwdhbumltbmuvbyn.supabase.co';
 const CHAVE='sb_publishable_lHvKk9Mypn0qfP8A5JVk8Q_w-EXmPaX';
+const PLANILHA='https://script.google.com/macros/s/AKfycbxYdACkOC3kc8bZncoQyRmSUYIrKuQe5RllsAcTDH-EWbwFbg3gWvbjVTRuMlf-Wghcng/exec';
 /* ==================================================== */const $=s=>document.querySelector(s);/* Ícones em traço contínuo, 24 x 24 */
 const I={
 loja:'<path d="M4 4h16l1.500 5.500H2.500z"/><path d="M2.500 9.500a3.170 3.170 0 0 0 6.330 0 3.170 3.170 0 0 0 6.340 0 3.170 3.170 0 0 0 6.330 0"/><path d="M4.500 12.800V20.500h15V12.800"/><path d="M9.500 20.500V16h5v4.500"/>',
@@ -327,22 +329,31 @@ tf.addEventListener('submit',async e=>{
   chk('cv',fileErr(F('cv').files[0]));
   chk('ok',F('ok').checked?'':'Marque para autorizar o uso dos seus dados.');
   if(bad){F(bad==='cv'?'fl':bad).focus&&F(bad).focus();return}
-  if(!ENVIO){done('Formulário preenchido corretamente','Esta é a versão de teste da página: nenhum dado foi enviado.',false);return}
+  if(!ENVIO&&!PLANILHA){done('Formulário preenchido corretamente','Esta é a versão de teste da página: nenhum dado foi enviado.',false);return}
   const b=F('send');b.disabled=true;
-  try{
-    const arq=F('cv').files[0];
+  const arq=F('cv').files[0];
+  const dados={nome:F('nome').value.trim().slice(0,80),sobrenome:F('sobrenome').value.trim().slice(0,120),telefone:F('tel').value};
+  const paraSupabase=async()=>{
+    if(!ENVIO)throw 0;
     const ext=arq.name.split('.').pop().toLowerCase();
     const tipo={pdf:'application/pdf',doc:'application/msword',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}[ext];
     const id=crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16)),path=id+'/curriculo.'+ext;
     const h={apikey:CHAVE};
     const up=await fetch(ENVIO+'/storage/v1/object/curriculos/'+path,{method:'POST',headers:{...h,'Content-Type':tipo,'x-upsert':'false'},body:arq});
     if(!up.ok)throw 0;
-    const r=await fetch(ENVIO+'/rest/v1/talentos',{method:'POST',headers:{...h,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({id,nome:F('nome').value.trim().slice(0,80),sobrenome:F('sobrenome').value.trim().slice(0,120),telefone:F('tel').value.replace(/\D/g,''),curriculo_path:path,curriculo_nome:arq.name.slice(0,200),consentimento:true})});
+    const r=await fetch(ENVIO+'/rest/v1/talentos',{method:'POST',headers:{...h,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({id,nome:dados.nome,sobrenome:dados.sobrenome,telefone:dados.telefone.replace(/\D/g,''),curriculo_path:path,curriculo_nome:arq.name.slice(0,200),consentimento:true})});
     if(!r.ok)throw 0;
-    done('Recebemos seus dados','Obrigado por querer fazer parte da Smart Shield.',true);
-  }catch(_){
-    err('ok','Não foi possível enviar agora. Tente de novo em instantes.');
-  }
+  };
+  const paraPlanilha=async()=>{
+    if(!PLANILHA)throw 0;
+    const b64=await new Promise((ok,no)=>{const l=new FileReader();l.onload=()=>ok(String(l.result).split(',')[1]||'');l.onerror=no;l.readAsDataURL(arq)});
+    const r=await fetch(PLANILHA,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...dados,curriculoNome:arq.name,curriculoTipo:arq.type,curriculo:b64})});
+    const j=await r.json();
+    if(!j.ok)throw 0;
+  };
+  const res=await Promise.allSettled([paraSupabase(),paraPlanilha()]);
+  if(res.some(x=>x.status==='fulfilled'))done('Recebemos seus dados','Obrigado por querer fazer parte da Smart Shield.',true);
+  else err('ok','Não foi possível enviar agora. Tente de novo em instantes.');
   b.disabled=false;
 });}
 </script>
