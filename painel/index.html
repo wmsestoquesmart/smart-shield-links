@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Banco de talentos · Painel Smart Shield</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#D6D6D6">
+<link rel="icon" type="image/png" href="../fav.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light;--o:#FF4000;--k:#000;--w:#fff;--g:#D6D6D6;--t:#4A4A4A;--l:#F2F2F5;--line:#E2E2E6;--red:#C4281C;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--g);color:var(--k);font:400 16px/1.45 "Plus Jakarta Sans",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{border:0;background:none;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--k);outline-offset:3px}
+[hidden]{display:none!important}
+.wrap{max-width:980px;margin:0 auto;padding:14px}
+.card{background:var(--w);border-radius:24px;padding:20px}
+.tag{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:99px;background:var(--l);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--o)}
+h1{margin:16px 0 0;font-size:clamp(28px,7vw,40px);line-height:1.05;letter-spacing:-.035em}
+.sub{margin:10px 0 0;color:var(--t)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:99px;background:var(--k);color:var(--w);font-weight:700;font-size:15px;letter-spacing:-.01em;transition:transform .15s ease,background .2s ease;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.soft{background:var(--l);color:var(--k)}
+.btn.line{background:none;box-shadow:inset 0 0 0 2px var(--k);color:var(--k)}
+.btn.sm{min-height:40px;padding:0 14px;font-size:14px}
+.btn svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(hover:hover){.btn.soft:hover{background:#E6E6EB}.btn:not(.soft):not(.line):hover{background:#262626}}
+label.l{display:block;font-size:14px;font-weight:700;margin:0 0 6px}
+.in{width:100%;min-height:48px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--w);outline:0;transition:border-color .2s}
+.in:focus{border-color:var(--k)}
+.err{margin:10px 0 0;color:var(--red);font-size:14px;font-weight:500;min-height:1em}
+.ok{margin:0;color:#1E7A47;font-size:14px;font-weight:500}
+.ok:empty,.err:empty{display:none}
+
+/* Login */
+#login{min-height:100dvh;display:grid;place-items:center;padding:14px}
+#login .card{width:100%;max-width:420px;padding:24px}
+#login .top{display:flex;align-items:center;gap:12px}
+#login .top img{width:40px;height:40px;border-radius:10px}
+#login form{margin-top:22px;display:grid;gap:14px}
+#login .btn{width:100%;min-height:50px;margin-top:4px}
+
+/* Cabeçalho do painel */
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px}
+.who{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--t)}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:99px;background:var(--l);font-size:14px;font-weight:700;transition:background .2s,color .2s}
+.chip i{font-style:normal;font-weight:500;color:var(--t)}
+.chip[aria-pressed="true"]{background:var(--k);color:var(--w)}
+.chip[aria-pressed="true"] i{color:#BDBDBD}
+.dot{width:8px;height:8px;border-radius:50%;flex:none;background:var(--c,#9A9A9A)}
+.tools{display:flex;gap:10px;margin-top:14px}
+.tools .in{flex:1}
+.tools .btn{flex:none}
+
+/* Lista */
+#lista{display:grid;gap:12px;margin-top:14px}
+.c{background:var(--w);border-radius:20px;padding:18px;display:grid;gap:14px;animation:fin .3s var(--ease)}
+@keyframes fin{from{opacity:0;transform:translateY(6px)}}
+.c .r1{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:10px 16px}
+.c .nm{font-size:19px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
+.c .meta{margin-top:4px;font-size:14px;color:var(--t)}
+.c .meta b{color:var(--k);font-weight:500}
+.st{position:relative;display:inline-flex;align-items:center}
+.st .dot{position:absolute;left:14px;pointer-events:none}
+.st select{appearance:none;-webkit-appearance:none;min-height:40px;padding:0 36px 0 30px;border-radius:99px;border:0;background:var(--l) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center/16px;font-size:14px;font-weight:700;cursor:pointer}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.acts .del{margin-left:auto;color:var(--red)}
+.nt{display:grid;gap:6px}
+.nt textarea{min-height:84px;resize:vertical;line-height:1.45;font-size:15px}
+.nt .s{font-size:13px;color:var(--t);min-height:1em}
+.has-n{position:relative}
+.has-n::after{content:"";position:absolute;top:8px;right:8px;width:7px;height:7px;border-radius:50%;background:var(--o)}
+.empty{background:var(--w);border-radius:20px;padding:32px 20px;text-align:center;color:var(--t)}
+.empty b{display:block;color:var(--k);font-size:18px;margin-bottom:4px}
+.foot{margin:22px 0 8px;text-align:center;font-size:13px;color:var(--t)}
+
+/* Confirmação */
+dialog{border:0;border-radius:24px;padding:24px;max-width:400px;width:calc(100% - 28px)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog h2{margin:0;font-size:21px;letter-spacing:-.02em}
+dialog p{margin:10px 0 0;color:var(--t)}
+dialog .acts{margin-top:20px;justify-content:flex-end}
+dialog .btn.danger{background:var(--red)}
+
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:9;max-width:calc(100vw - 32px);padding:13px 20px;border-radius:99px;background:var(--w);box-shadow:0 0 0 2px var(--k);font-size:15px;font-weight:500;transform:translate(-50%,160%);visibility:hidden;transition:transform .4s var(--ease),visibility 0s .4s}
+.toast.on{transform:translate(-50%,0);visibility:visible;transition-delay:0s}
+@media(max-width:560px){.c .r1{flex-direction:column}.acts .del{margin-left:0}.tools{flex-wrap:wrap}.tools .in{flex:1 1 100%}.tools .btn{flex:1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<section id="login" hidden>
+  <div class="card">
+    <div class="top"><img src="../fav.png" alt=""><span class="tag">Painel interno</span></div>
+    <h1>Banco de talentos</h1>
+    <p class="sub">Entre com seu e-mail e senha, ou peça um link de acesso por e-mail.</p>
+    <form id="lf" novalidate>
+      <div><label class="l" for="em">E-mail</label><input class="in" id="em" type="email" autocomplete="username" required></div>
+      <div><label class="l" for="pw">Senha</label><input class="in" id="pw" type="password" autocomplete="current-password" required></div>
+      <button class="btn" id="lb" type="submit">Entrar</button>
+      <button class="btn line" id="ml" type="button">Receber link de acesso por e-mail</button>
+      <p class="err" id="le" role="alert"></p>
+      <p class="ok" id="lo" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<div id="app" hidden>
+  <div class="wrap">
+    <header class="card">
+      <div class="head">
+        <div><span class="tag">Painel interno</span><h1>Banco de talentos</h1></div>
+        <div class="who"><span id="quem"></span><button class="btn soft sm" id="sair" type="button">Sair</button></div>
+      </div>
+      <div class="stats" id="chips" role="group" aria-label="Filtrar por status"></div>
+      <div class="tools">
+        <input class="in" id="busca" type="search" placeholder="Buscar por nome ou telefone" aria-label="Buscar por nome ou telefone" autocomplete="off">
+        <button class="btn soft" id="atu" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6"/></svg>Atualizar</button>
+      </div>
+    </header>
+    <div id="lista" aria-live="polite"></div>
+    <p class="foot">Os currículos abrem por um link que vale 2 minutos. Ao excluir um candidato, o currículo dele também é apagado.</p>
+  </div>
+</div>
+
+<dialog id="dlg" aria-labelledby="dlg-t">
+  <h2 id="dlg-t">Excluir candidato?</h2>
+  <p id="dlg-p"></p>
+  <div class="acts">
+    <button class="btn soft" value="nao" type="button" id="dlg-n">Cancelar</button>
+    <button class="btn danger" value="sim" type="button" id="dlg-s">Excluir</button>
+  </div>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js"></script>
+<script>
+const SUPABASE_URL='https://jfpqiwdhbumltbmuvbyn.supabase.co';
+const SUPABASE_ANON_KEY='sb_publishable_lHvKk9Mypn0qfP8A5JVk8Q_w-EXmPaX';
+const sb=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{flowType:'implicit',detectSessionInUrl:true,persistSession:true,autoRefreshToken:true}});
+const VOLTA='https://links.smartshield.com.br/painel/';
+
+const STATUS=[
+  ['novo','Novo','#FF4000'],
+  ['em_analise','Em análise','#E0A100'],
+  ['entrevista','Entrevista','#2F6FED'],
+  ['contratado','Contratado','#1E9E5A'],
+  ['descartado','Descartado','#9A9A9A']
+];
+const ST=Object.fromEntries(STATUS.map(([v,n,c])=>[v,{n,c}]));
+const $=s=>document.querySelector(s);
+const el=(t,a={},...k)=>{const e=document.createElement(t);for(const[x,y]of Object.entries(a)){if(x==='text')e.textContent=y;else if(x.startsWith('on'))e.addEventListener(x.slice(2),y);else e.setAttribute(x,y)}e.append(...k);return e};
+const ICO={
+  cv:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
+  wa:'<path d="M3.500 20.500l1.300-4.200A8.500 8.500 0 1 1 8 19.400z"/><path d="M9 9.500c0 3 2.500 5.500 5.500 5.500l1-1.500-2-1-1 .800c-1-.400-1.800-1.200-2.200-2.200l.800-1-1-2z"/>',
+  nt:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>',
+  del:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>'
+};
+const ico=k=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');s.innerHTML=ICO[k];return s};
+
+let todos=[],filtro='todos',termo='';
+const toast=(m)=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2600)};
+const fone=d=>d.length===11?`(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`:d.length===10?`(${d.slice(0,2)}) ${d.slice(2,6)}-${d.slice(6)}`:d;
+const tz='America/Sao_Paulo';
+const diaSP=d=>new Intl.DateTimeFormat('en-CA',{timeZone:tz}).format(d);
+const quando=iso=>{
+  const d=new Date(iso),hoje=new Date();
+  const dias=Math.round((Date.parse(diaSP(hoje))-Date.parse(diaSP(d)))/864e5);
+  const data=new Intl.DateTimeFormat('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',timeZone:tz}).format(d);
+  const hora=new Intl.DateTimeFormat('pt-BR',{hour:'2-digit',minute:'2-digit',timeZone:tz}).format(d);
+  return dias===0?`hoje às ${hora}`:dias===1?`ontem às ${hora}`:dias<7?`há ${dias} dias (${data})`:data;
+};
+const semAcento=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+
+/* ---------- Login ---------- */
+async function mostrar(sessao){
+  if(!sessao){$('#app').hidden=true;$('#login').hidden=false;return}
+  const {data:ok,error}=await sb.rpc('eh_equipe');
+  if(error||!ok){
+    await sb.auth.signOut();
+    $('#le').textContent=error?'Não foi possível verificar o acesso. Tente de novo.':'Este e-mail não tem acesso ao painel. Peça para ser incluído na lista da equipe.';
+    $('#app').hidden=true;$('#login').hidden=false;return;
+  }
+  $('#quem').textContent=sessao.user.email;
+  $('#login').hidden=true;$('#app').hidden=false;
+  carregar();
+}
+const emailOk=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+$('#lf').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const email=$('#em').value.trim(),password=$('#pw').value;
+  $('#lo').textContent='';
+  if(!emailOk(email)||!password){$('#le').textContent='Preencha o e-mail e a senha.';return}
+  $('#lb').disabled=true;$('#le').textContent='';
+  const {data,error}=await sb.auth.signInWithPassword({email,password});
+  $('#lb').disabled=false;
+  if(error){$('#le').textContent=/invalid/i.test(error.message)?'E-mail ou senha incorretos.':'Não foi possível entrar agora. Tente de novo.';return}
+  $('#pw').value='';
+});
+$('#ml').addEventListener('click',async()=>{
+  const email=$('#em').value.trim();
+  $('#le').textContent='';$('#lo').textContent='';
+  if(!emailOk(email)){$('#le').textContent='Digite seu e-mail primeiro.';$('#em').focus();return}
+  $('#ml').disabled=true;
+  const {error}=await sb.auth.signInWithOtp({email,options:{shouldCreateUser:false,emailRedirectTo:VOLTA}});
+  $('#ml').disabled=false;
+  if(error&&/rate|seconds|limit/i.test(error.message)){$('#le').textContent='Já enviamos um link há pouco. Espere alguns minutos e tente de novo.';return}
+  if(error&&!/not found|signups not allowed/i.test(error.message)){$('#le').textContent='Não foi possível enviar o link agora. Tente de novo.';return}
+  $('#lo').textContent='Se este e-mail tiver acesso, o link chega em instantes. Abra o e-mail neste aparelho.';
+});
+$('#sair').addEventListener('click',async()=>{await sb.auth.signOut();todos=[];$('#lista').replaceChildren();mostrar(null)});
+let mostrado=false;
+sb.auth.onAuthStateChange((ev,sessao)=>{
+  if(ev==='SIGNED_OUT'){mostrado=false;$('#app').hidden=true;$('#login').hidden=false}
+  if(ev==='INITIAL_SESSION'&&!sessao)mostrar(null);
+  if((ev==='INITIAL_SESSION'||ev==='SIGNED_IN')&&sessao&&!mostrado){mostrado=true;setTimeout(()=>mostrar(sessao),0)}
+});
+
+/* ---------- Dados ---------- */
+async function carregar(){
+  const b=$('#atu');b.disabled=true;
+  const {data,error}=await sb.from('talentos').select('*').order('criado_em',{ascending:false}).limit(2000);
+  b.disabled=false;
+  if(error){$('#lista').replaceChildren(el('div',{class:'empty'},el('b',{text:'Não foi possível carregar'}),'Verifique a internet e toque em Atualizar.'));return}
+  todos=data;desenhar();
+}
+$('#atu').addEventListener('click',carregar);
+let ultimoFoco=Date.now();
+addEventListener('focus',()=>{if(!$('#app').hidden&&Date.now()-ultimoFoco>60000&&!document.querySelector('textarea:focus'))carregar();ultimoFoco=Date.now()});
+$('#busca').addEventListener('input',e=>{termo=e.target.value;desenhar()});
+
+function chips(){
+  const n={todos:todos.length};STATUS.forEach(([v])=>n[v]=todos.filter(t=>t.status===v).length);
+  $('#chips').replaceChildren(...[['todos','Todos',null],...STATUS].map(([v,nome,cor])=>{
+    const c=el('button',{class:'chip',type:'button','aria-pressed':String(filtro===v),onclick:()=>{filtro=v;desenhar()}});
+    if(cor){const d=el('span',{class:'dot'});d.style.setProperty('--c',cor);c.append(d)}
+    c.append(nome,el('i',{text:String(n[v])}));return c;
+  }));
+}
+
+function desenhar(){
+  chips();
+  const q=semAcento(termo.trim()),qd=termo.replace(/\D/g,'');
+  const lista=todos.filter(t=>(filtro==='todos'||t.status===filtro)&&(!q||semAcento(t.nome+' '+t.sobrenome).includes(q)||(qd.length>=3&&t.telefone.includes(qd))));
+  if(!lista.length){
+    const vazio=!todos.length;
+    $('#lista').replaceChildren(el('div',{class:'empty'},el('b',{text:vazio?'Nenhum candidato ainda':'Nada encontrado'}),vazio?'Os currículos enviados pelo formulário aparecem aqui.':'Tente outro nome, telefone ou status.'));
+    return;
+  }
+  $('#lista').replaceChildren(...lista.map(cartao));
+}
+
+function cartao(t){
+  const nome=`${t.nome} ${t.sobrenome}`;
+  const c=el('article',{class:'c','aria-label':nome});
+
+  // status
+  const dot=el('span',{class:'dot'});dot.style.setProperty('--c',ST[t.status].c);
+  const sel=el('select',{'aria-label':'Status de '+nome});
+  STATUS.forEach(([v,n])=>{const o=el('option',{value:v,text:n});if(v===t.status)o.selected=true;sel.append(o)});
+  sel.addEventListener('change',async()=>{
+    const antes=t.status,novo=sel.value;sel.disabled=true;
+    const {error}=await sb.from('talentos').update({status:novo}).eq('id',t.id);
+    sel.disabled=false;
+    if(error){sel.value=antes;toast('Não foi possível mudar o status.');return}
+    t.status=novo;dot.style.setProperty('--c',ST[novo].c);chips();toast(`${t.nome}: ${ST[novo].n}`);
+    if(filtro!=='todos'&&filtro!==novo)setTimeout(desenhar,600);
+  });
+
+  c.append(el('div',{class:'r1'},
+    el('div',{},el('div',{class:'nm',text:nome}),el('div',{class:'meta'},el('b',{text:fone(t.telefone)}),' · enviado '+quando(t.criado_em))),
+    el('label',{class:'st'},dot,sel)
+  ));
+
+  // ações
+  const cv=el('button',{class:'btn sm',type:'button'},ico('cv'),'Currículo');
+  cv.addEventListener('click',async()=>{
+    const w=window.open('','_blank');
+    const pdf=/\.pdf$/i.test(t.curriculo_nome);
+    const {data,error}=await sb.storage.from('curriculos').createSignedUrl(t.curriculo_path,120,pdf?{}:{download:t.curriculo_nome});
+    if(error||!data){w&&w.close();toast('Não foi possível abrir o currículo.');return}
+    if(w)w.location.href=data.signedUrl;else location.href=data.signedUrl;
+  });
+  const msg=`Olá, ${t.nome}! Aqui é da Smart Shield. Recebemos seu currículo pelo nosso banco de talentos.`;
+  const wa=el('a',{class:'btn soft sm',href:`https://wa.me/55${t.telefone}?text=${encodeURIComponent(msg)}`,target:'_blank',rel:'noopener'},ico('wa'),'WhatsApp');
+  const nb=el('button',{class:'btn soft sm'+(t.notas?' has-n':''),type:'button','aria-expanded':'false'},ico('nt'),'Anotações');
+  const del=el('button',{class:'btn soft sm del',type:'button','aria-label':'Excluir '+nome},ico('del'),'Excluir');
+  del.addEventListener('click',()=>excluir(t));
+  c.append(el('div',{class:'acts'},cv,wa,nb,del));
+
+  // anotações
+  const ta=el('textarea',{class:'in','aria-label':'Anotações sobre '+nome,placeholder:'Escreva aqui o que a equipe precisa saber sobre este candidato.',maxlength:'5000'});
+  ta.value=t.notas||'';
+  const s=el('span',{class:'s'});
+  const box=el('div',{class:'nt'},ta,s);box.hidden=true;
+  nb.addEventListener('click',()=>{box.hidden=!box.hidden;nb.setAttribute('aria-expanded',String(!box.hidden));if(!box.hidden)ta.focus()});
+  let h,salvo=t.notas||'';
+  const salvar=async()=>{
+    clearTimeout(h);const v=ta.value.trim();if(v===salvo)return;
+    s.textContent='Salvando…';
+    const {error}=await sb.from('talentos').update({notas:v||null}).eq('id',t.id);
+    if(error){s.textContent='Não salvou. Verifique a internet e tente de novo.';return}
+    salvo=v;t.notas=v||null;nb.classList.toggle('has-n',!!v);s.textContent='Salvo';
+  };
+  ta.addEventListener('input',()=>{s.textContent='';clearTimeout(h);h=setTimeout(salvar,900)});
+  ta.addEventListener('blur',salvar);
+  c.append(box);
+  return c;
+}
+
+/* ---------- Excluir ---------- */
+const dlg=$('#dlg');
+function confirmar(texto){
+  $('#dlg-p').textContent=texto;
+  return new Promise(ok=>{
+    const fim=v=>{dlg.close();ok(v)};
+    $('#dlg-n').onclick=()=>fim(false);$('#dlg-s').onclick=()=>fim(true);
+    dlg.oncancel=()=>ok(false);
+    dlg.showModal();$('#dlg-n').focus();
+  });
+}
+async function excluir(t){
+  const nome=`${t.nome} ${t.sobrenome}`;
+  if(!await confirmar(`${nome} e o currículo dele saem do banco de talentos para sempre. Não dá para desfazer.`))return;
+  const r1=await sb.storage.from('curriculos').remove([t.curriculo_path]);
+  if(r1.error){toast('Não foi possível apagar o currículo.');return}
+  const {error}=await sb.from('talentos').delete().eq('id',t.id);
+  if(error){toast('Não foi possível excluir. Tente de novo.');return}
+  todos=todos.filter(x=>x.id!==t.id);desenhar();toast(`${nome} foi excluído.`);
+}
+</script>
+</body>
+</html>
