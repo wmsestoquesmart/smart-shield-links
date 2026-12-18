@@ -343,10 +343,11 @@ tf.addEventListener('submit',async e=>{
     const tipo={pdf:'application/pdf',doc:'application/msword',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}[ext];
     const id=crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16)),path=id+'/curriculo.'+ext;
     const h={apikey:CHAVE};
-    const up=await fetch(ENVIO+'/storage/v1/object/curriculos/'+path,{method:'POST',headers:{...h,'Content-Type':tipo,'x-upsert':'false'},body:arq});
-    if(!up.ok)throw 0;
+    // O cadastro vai primeiro: o banco só aceita o arquivo de um cadastro recém-criado
     const r=await fetch(ENVIO+'/rest/v1/talentos',{method:'POST',headers:{...h,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({id,nome:dados.nome,sobrenome:dados.sobrenome,telefone:dados.telefone.replace(/\D/g,''),curriculo_path:path,curriculo_nome:arq.name.slice(0,200),consentimento:true})});
     if(!r.ok)throw 0;
+    const up=await fetch(ENVIO+'/storage/v1/object/curriculos/'+path,{method:'POST',headers:{...h,'Content-Type':tipo,'x-upsert':'false'},body:arq});
+    if(!up.ok)throw 0;
   };
   const paraPlanilha=async()=>{
     if(!PLANILHA)throw 0;
