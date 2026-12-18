@@ -135,6 +135,10 @@ form{margin-top:24px;display:grid;gap:18px}
 .send{display:flex;align-items:center;justify-content:center;gap:10px;min-height:58px;border-radius:99px;background:var(--k);color:var(--w);font-size:17px;font-weight:700;letter-spacing:-.02em;transition:all .2s ease}
 .send:active{transform:scale(.98)}
 .send[disabled]{opacity:.6}
+.send .spin{display:none;width:20px;height:20px;flex:none;border-radius:50%;border:2.5px solid rgba(255,255,255,.28);border-top-color:var(--o);animation:gira .75s linear infinite}
+.send.busy[disabled]{opacity:1;cursor:progress}
+.send.busy .spin{display:block}.send.busy svg{display:none}
+@keyframes gira{to{transform:rotate(360deg)}}
 .send svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .res{margin-top:24px;padding:20px;border-radius:20px;background:#F2F2F5}
 .res b{display:block;font-size:20px;line-height:1.2;letter-spacing:-.02em}
@@ -196,7 +200,7 @@ form{margin-top:24px;display:grid;gap:18px}
         <label class="ck" for="ok"><input id="ok" name="autorizo" type="checkbox" aria-describedby="e-ok"><span>Autorizo a Smart Shield a usar meus dados e meu currículo para entrar em contato sobre oportunidades, conforme a <a href="#privacidade">política de privacidade</a>.</span></label>
         <p class="err" id="e-ok"></p>
       </div>
-      <button class="send" id="send" type="submit">Enviar currículo<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></button>
+      <button class="send" id="send" type="submit"><i class="spin" aria-hidden="true"></i><span id="send-t">Enviar currículo</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></button>
     </form>
     <div class="res" id="res" role="status" hidden></div>
   </div>
@@ -330,7 +334,7 @@ tf.addEventListener('submit',async e=>{
   chk('ok',F('ok').checked?'':'Marque para autorizar o uso dos seus dados.');
   if(bad){F(bad==='cv'?'fl':bad).focus&&F(bad).focus();return}
   if(!ENVIO&&!PLANILHA){done('Formulário preenchido corretamente','Esta é a versão de teste da página: nenhum dado foi enviado.',false);return}
-  const b=F('send');b.disabled=true;
+  const b=F('send'),bt=F('send-t');b.disabled=true;b.classList.add('busy');b.setAttribute('aria-busy','true');bt.textContent='Enviando…';
   const arq=F('cv').files[0];
   const dados={nome:F('nome').value.trim().slice(0,80),sobrenome:F('sobrenome').value.trim().slice(0,120),telefone:F('tel').value};
   const paraSupabase=async()=>{
@@ -354,7 +358,7 @@ tf.addEventListener('submit',async e=>{
   const res=await Promise.allSettled([paraSupabase(),paraPlanilha()]);
   if(res.some(x=>x.status==='fulfilled'))done('Recebemos seus dados','Obrigado por querer fazer parte da Smart Shield.',true);
   else err('ok','Não foi possível enviar agora. Tente de novo em instantes.');
-  b.disabled=false;
+  b.disabled=false;b.classList.remove('busy');b.removeAttribute('aria-busy');bt.textContent='Enviar currículo';
 });}
 </script>
 </body>
