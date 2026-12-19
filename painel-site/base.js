@@ -156,6 +156,10 @@ $('.abas').addEventListener('keydown',e=>{
 });
 addEventListener('hashchange',()=>{if(!$('#app').hidden&&location.hash.slice(1)!==abaAtual)aba(location.hash.slice(1))});
 
+/* ---------- Cabeçalho escurece ao sair de cima da foto ---------- */
+const vidro=()=>$('.topo').classList.toggle('claro',$('.abre').getBoundingClientRect().bottom<$('.topo').getBoundingClientRect().bottom);
+for(const ev of ['scroll','resize'])addEventListener(ev,vidro,{passive:true});
+
 /* ---------- Atualiza ao voltar para a aba ---------- */
 let ultimoFoco=Date.now();
 addEventListener('focus',()=>{if(!$('#app').hidden&&Date.now()-ultimoFoco>60000&&!document.querySelector('textarea:focus,dialog[open]'))ABAS[abaAtual].carregar();ultimoFoco=Date.now()});
