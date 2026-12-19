@@ -1,11 +1,14 @@
 /* ---------- Catálogo de produtos ---------- */
 const SITE_BASE='https://wmsestoquesmart.github.io/smart-shield-v2/';
 const PASTA_FOTOS=SUPABASE_URL+'/storage/v1/object/public/produtos/';
+const COR_SELO=['badge-comum','badge-destaque','badge-premium'];
 const CATS={peliculas:'Películas',maquinas:'Máquinas',acessorios:'Acessórios'};
 const TIPOS_FOTO={'image/webp':'webp','image/png':'png','image/jpeg':'jpg'};
 let prods=[],prFiltro='todos',prTermo='',editando=null,fotoNova=null,fotoPrev=null;
 
 ABAS.catalogo={
+  nome:'Catálogo',titulo:'O que aparece no site.',sub:'Crie, edite e escolha quais produtos os clientes veem. As mudanças entram no site na hora.',
+  resumo:()=>prods.length?[[prods.filter(p=>p.ativo).length,'no site'],[prods.filter(p=>!p.ativo).length,'fora do site'],[prods.filter(p=>p.ativo&&p.destaque).length,'na página inicial']]:[],
   carregar:carregarProdutos,
   limpar:()=>{prods=[];prFiltro='todos';prTermo='';$('#pr-busca').value='';$('#pr-lista').replaceChildren();$('#pr-chips').replaceChildren()}
 };
@@ -29,11 +32,12 @@ $('#pr-novo').addEventListener('click',()=>abrirEditor(null));
 function chipsProdutos(){
   const n={todos:prods.length,inativos:prods.filter(p=>!p.ativo).length};
   Object.keys(CATS).forEach(k=>n[k]=prods.filter(p=>p.categoria===k).length);
-  const itens=[['todos','Todos'],...Object.entries(CATS),['inativos','Inativos']];
+  const itens=[['todos','Todos'],...Object.entries(CATS),['inativos','Fora do site']];
   $('#pr-chips').replaceChildren(...itens.map(([v,nome])=>{
     const c=el('button',{class:'chip',type:'button','aria-pressed':String(prFiltro===v),onclick:()=>{prFiltro=v;desenharProdutos()}});
     c.append(nome,el('i',{text:String(n[v])}));return c;
   }));
+  if(abaAtual==='catalogo')abertura();
 }
 
 function desenharProdutos(){
@@ -50,16 +54,17 @@ function desenharProdutos(){
 
 function cartaoProduto(p){
   const c=el('article',{class:'c pr'+(p.ativo?'':' inativo'),'aria-label':p.nome});
-  const img=el('img',{class:'th',alt:'',loading:'lazy'});img.src=urlFoto(p.imagem);
-  const tags=el('div',{class:'tags'});
-  if(p.destaque)tags.append(el('span',{class:'pill on',text:'Na página inicial'}));
-  if(!p.ativo)tags.append(el('span',{class:'pill off',text:'Inativo'}));
-  c.append(img,el('div',{class:'pr-i'},
-    el('div',{class:'nm',text:p.nome}),
-    el('div',{class:'meta'},el('b',{text:CATS[p.categoria]||p.categoria}),p.badge?' · '+p.badge:'',` · código ${p.id}`),
-    tags));
+  const img=el('img',{alt:'',loading:'lazy'});img.src=urlFoto(p.imagem);
+  const selos=el('div',{class:'selos'});
+  if(p.badge)selos.append(el('span',{class:'selo '+(COR_SELO.includes(p.badge_class)?p.badge_class:''),text:p.badge}));
+  if(!p.ativo)selos.append(el('span',{class:'selo off',text:'Fora do site'}));
+  else if(p.destaque)selos.append(el('span',{class:'selo casa',text:'No início'}));
+  c.append(selos,el('div',{class:'foto-p'},img),el('div',{class:'pr-i'},
+    el('h3',{class:'nm',text:p.nome}),
+    el('p',{class:'desc',text:p.descricao}),
+    el('div',{class:'meta',text:CATS[p.categoria]||p.categoria})));
 
-  const sw=el('button',{class:'sw',type:'button',role:'switch','aria-checked':String(p.ativo),'aria-label':`Produto ${p.nome} ativo no site`},el('i'),el('span',{text:'Ativo'}));
+  const sw=el('button',{class:'sw',type:'button',role:'switch','aria-checked':String(p.ativo),'aria-label':`Produto ${p.nome} ativo no site`},el('i'),el('span',{text:p.ativo?'No site':'Fora do site'}));
   sw.addEventListener('click',async()=>{
     const novo=!p.ativo;sw.disabled=true;
     const {error}=await sb.from('site_produtos').update({ativo:novo}).eq('id',p.id);
@@ -67,16 +72,16 @@ function cartaoProduto(p){
     if(error){toast('Não foi possível mudar. Tente de novo.');return}
     p.ativo=novo;toast(novo?`${p.nome} voltou ao site.`:`${p.nome} saiu do site.`);desenharProdutos();
   });
-  const ed=el('button',{class:'btn soft sm',type:'button','aria-label':'Editar '+p.nome},ico('nt'),'Editar');
+  const ed=el('button',{class:'btn ed',type:'button','aria-label':'Editar '+p.nome},ico('nt'),'Editar produto');
   ed.addEventListener('click',()=>abrirEditor(p));
-  const del=el('button',{class:'btn soft sm del',type:'button','aria-label':'Excluir '+p.nome},ico('del'),'Excluir');
+  const del=el('button',{class:'btn soft sm del',type:'button','aria-label':'Excluir '+p.nome},ico('del'));
   del.addEventListener('click',()=>excluirProduto(p));
-  c.append(el('div',{class:'pr-a'},sw,ed,del));
+  c.append(el('div',{class:'pr-a'},ed,sw,del));
   return c;
 }
 
 async function excluirProduto(p){
-  if(!await confirmar(`${p.nome} sai do site e do painel para sempre. Não dá para desfazer. Se for só para esconder por um tempo, use a chave "Ativo".`,'Excluir produto?'))return;
+  if(!await confirmar(`${p.nome} sai do site e do painel para sempre. Não dá para desfazer. Se for só para esconder por um tempo, use a chave "No site".`,'Excluir produto?'))return;
   const {error}=await sb.from('site_produtos').delete().eq('id',p.id);
   if(error){toast('Não foi possível excluir. Tente de novo.');return}
   if(nossaFoto(p.imagem))sb.storage.from('produtos').remove([nomeDaFoto(p.imagem)]);

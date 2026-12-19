@@ -13,6 +13,7 @@ const ICO={
   nt:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>',
   del:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
   chev:'<path d="M6 9l6 6 6-6"/>',
+  em:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/>',
   ok:'<path d="M5 12.500l4.500 4.500L19 7.500"/>'
 };
 const ico=k=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');s.innerHTML=ICO[k];return s};
@@ -132,12 +133,19 @@ sb.auth.onAuthStateChange((ev,sessao)=>{
 /* ---------- Abas ---------- */
 const ABAS={}; // cada seção se registra aqui: parceiros.js e catalogo.js
 let abaAtual='parceiros';
+// título, texto e números da abertura mudam conforme a seção
+function abertura(){
+  const a=ABAS[abaAtual];
+  $('#ab-n').textContent=a.nome;$('#ab-t').textContent=a.titulo;$('#ab-s').textContent=a.sub;
+  $('#ab-r').replaceChildren(...a.resumo().map(([n,t])=>el('li',{},el('b',{text:String(n)}),t)));
+}
 function aba(nome,foco){
   if(!ABAS[nome])nome='parceiros';
   abaAtual=nome;fechar(false);
   for(const b of document.querySelectorAll('.aba')){const on=b.dataset.aba===nome;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1;if(on&&foco)b.focus()}
   for(const k of Object.keys(ABAS))$('#p-'+k).hidden=k!==nome;
   if(location.hash!=='#'+nome)history.replaceState(null,'','#'+nome);
+  abertura();scrollTo(0,0);
   ABAS[nome].carregar();
 }
 for(const b of document.querySelectorAll('.aba'))b.addEventListener('click',()=>aba(b.dataset.aba));

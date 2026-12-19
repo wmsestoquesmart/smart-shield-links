@@ -7,180 +7,18 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://jfpqiwdhbumltbmuvbyn.supabase.co https://wmsestoquesmart.github.io; connect-src https://jfpqiwdhbumltbmuvbyn.supabase.co; base-uri 'none'; form-action 'none'">
-<meta name="theme-color" content="#D6D6D6">
+<meta name="theme-color" content="#050505">
 <link rel="icon" type="image/png" href="../fav.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700&display=swap">
-<style>
-:root{color-scheme:light;--o:#FF4000;--k:#000;--w:#fff;--g:#D6D6D6;--t:#4A4A4A;--l:#F2F2F5;--line:#E2E2E6;--red:#C4281C;--ease:cubic-bezier(.2,.8,.2,1)}
-*{box-sizing:border-box;min-width:0}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--g);color:var(--k);font:400 16px/1.45 "Plus Jakarta Sans",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
-a{color:inherit;text-decoration:none}
-button,input,select,textarea{font:inherit;color:inherit}
-button{border:0;background:none;padding:0;cursor:pointer}
-:focus-visible{outline:3px solid var(--k);outline-offset:3px}
-[hidden]{display:none!important}
-.wrap{max-width:980px;margin:0 auto;padding:14px}
-.card{background:var(--w);border-radius:24px;padding:20px}
-.tag{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:99px;background:var(--l);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
-.tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--o)}
-h1{margin:16px 0 0;font-size:clamp(28px,7vw,40px);line-height:1.05;letter-spacing:-.035em}
-.sub{margin:10px 0 0;color:var(--t)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:99px;background:var(--k);color:var(--w);font-weight:700;font-size:15px;letter-spacing:-.01em;transition:transform .15s ease,background .2s ease;white-space:nowrap}
-.btn:active{transform:scale(.97)}
-.btn:disabled{opacity:.5;cursor:default}
-.btn.soft{background:var(--l);color:var(--k)}
-.btn.line{background:none;box-shadow:inset 0 0 0 2px var(--k);color:var(--k)}
-.btn.sm{min-height:40px;padding:0 14px;font-size:14px}
-.btn svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-@media(hover:hover){.btn.soft:hover{background:#E6E6EB}.btn:not(.soft):not(.line):hover{background:#262626}}
-label.l{display:block;font-size:14px;font-weight:700;margin:0 0 6px}
-.in{width:100%;min-height:48px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--w);outline:0;transition:border-color .2s}
-.in:focus{border-color:var(--k)}
-.err{margin:10px 0 0;color:var(--red);font-size:14px;font-weight:500;min-height:1em}
-.ok{margin:0;color:#1E7A47;font-size:14px;font-weight:500}
-.ok:empty,.err:empty{display:none}
-
-/* Login */
-#login,.tela{min-height:100dvh;display:grid;place-items:center;padding:14px}
-#login .card,.tela .card{width:100%;max-width:420px;padding:24px}
-#login .top,.tela .top{display:flex;align-items:center;gap:12px}
-#login .top img,.tela .top img{width:40px;height:40px;border-radius:10px}
-#login form,.tela form{margin-top:22px;display:grid;gap:14px}
-#login .btn,.tela .btn{width:100%;min-height:50px;margin-top:4px}
-
-#cod-qr{display:block;margin:18px auto 0;background:#fff}
-#cod-k{display:block;margin-top:8px;padding:12px;border-radius:12px;background:var(--l);font-size:14px;word-break:break-all;user-select:all}
-#cc{font-size:22px;font-weight:700;letter-spacing:.3em;text-align:center}
-
-/* Cabeçalho do painel */
-.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px}
-.who{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--t)}
-.stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:99px;background:var(--l);font-size:14px;font-weight:700;transition:background .2s,color .2s}
-.chip i{font-style:normal;font-weight:500;color:var(--t)}
-.chip[aria-pressed="true"]{background:var(--k);color:var(--w)}
-.chip[aria-pressed="true"] i{color:#BDBDBD}
-.dot{width:8px;height:8px;border-radius:50%;flex:none;background:var(--c,#9A9A9A)}
-.tools{display:flex;gap:10px;margin-top:14px}
-.tools .in{flex:1}
-.tools .btn{flex:none}
-
-/* Lista */
-#lista,.lista{display:grid;gap:12px;margin-top:14px}
-.c{background:var(--w);border-radius:20px;padding:18px;display:grid;gap:14px;animation:fin .3s var(--ease)}
-@keyframes fin{from{opacity:0;transform:translateY(6px)}}
-.c .r1{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:10px 16px}
-.c .nm{font-size:19px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
-.c .meta{margin-top:4px;font-size:14px;color:var(--t)}
-.c .meta b{color:var(--k);font-weight:500}
-.st{position:relative}
-.stb{display:inline-flex;align-items:center;gap:9px;min-height:40px;padding:0 12px 0 14px;border-radius:99px;background:var(--l);font-size:14px;font-weight:700;transition:background .2s}
-.stb svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s var(--ease)}
-.stb[aria-expanded="true"]{background:#E6E6EB}.stb[aria-expanded="true"] svg{transform:rotate(180deg)}
-.stb:disabled{opacity:.6;cursor:default}
-@media(hover:hover){.stb:hover{background:#E6E6EB}}
-.fundo{position:fixed;inset:0;z-index:19}
-.menu{position:fixed;z-index:20;width:min(300px,calc(100vw - 16px));padding:6px;border-radius:20px;background:var(--w);box-shadow:0 0 0 2px var(--k),0 16px 40px rgba(0,0,0,.22);transform-origin:var(--o-x,50%) var(--o-y,0);animation:abre .18s var(--ease)}
-@keyframes abre{from{opacity:0;transform:scale(.96) translateY(-4px)}}
-.opt{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:8px 12px;border-radius:14px;text-align:left;transition:background .15s}
-.opt .dot{width:11px;height:11px}
-.opt .tx{flex:1;display:block;line-height:1.2}
-.opt .tx b{display:block;font-size:15px;font-weight:700;letter-spacing:-.01em}
-.opt .tx small{display:block;margin-top:2px;font-size:13px;color:var(--t)}
-.opt .ck{width:20px;height:20px;flex:none;fill:none;stroke:var(--k);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;opacity:0}
-.opt[aria-selected="true"] .ck{opacity:1}
-.opt:hover,.opt.foco{background:var(--l)}
-.opt:focus-visible{outline:3px solid var(--k);outline-offset:-3px}
-@media(max-width:560px){
-  .fundo{background:rgba(0,0,0,.4)}
-  .menu{left:8px!important;right:8px;top:auto!important;bottom:calc(8px + env(safe-area-inset-bottom,0px));width:auto;border-radius:24px;padding:8px;box-shadow:none;transform-origin:50% 100%;animation:sobe .25s var(--ease)}
-  .opt{min-height:60px}
-}
-@keyframes sobe{from{opacity:0;transform:translateY(24px)}}
-.acts{display:flex;flex-wrap:wrap;gap:8px}
-.acts .del{margin-left:auto;color:var(--red)}
-.nt{display:grid;gap:6px}
-.nt textarea{min-height:84px;resize:vertical;line-height:1.45;font-size:15px}
-.nt .s{font-size:13px;color:var(--t);min-height:1em}
-.has-n{position:relative}
-.has-n::after{content:"";position:absolute;top:8px;right:8px;width:7px;height:7px;border-radius:50%;background:var(--o)}
-.empty{background:var(--w);border-radius:20px;padding:32px 20px;text-align:center;color:var(--t)}
-.empty b{display:block;color:var(--k);font-size:18px;margin-bottom:4px}
-.foot{margin:22px 0 8px;text-align:center;font-size:13px;color:var(--t)}
-
-/* Confirmação */
-dialog{border:0;border-radius:24px;padding:24px;max-width:400px;width:calc(100% - 28px)}
-dialog::backdrop{background:rgba(0,0,0,.45)}
-dialog h2{margin:0;font-size:21px;letter-spacing:-.02em}
-dialog p{margin:10px 0 0;color:var(--t)}
-dialog .acts{margin-top:20px;justify-content:flex-end}
-dialog .btn.danger{background:var(--red)}
-
-/* Abas */
-.abas{display:flex;gap:6px;margin-top:18px;padding:4px;border-radius:99px;background:var(--l);width:fit-content;max-width:100%;overflow-x:auto}
-.aba{min-height:40px;padding:0 18px;border-radius:99px;font-size:15px;font-weight:700;white-space:nowrap;transition:background .2s,color .2s}
-.aba[aria-selected="true"]{background:var(--k);color:var(--w)}
-@media(hover:hover){.aba[aria-selected="false"]:hover{background:#E6E6EB}}
-.ctl .stats{margin-top:0}
-.ctl .tools{flex-wrap:wrap}.ctl .tools .in{flex:1 1 220px}
-[role=tabpanel]{margin-top:14px}
-[role=tabpanel] .ctl{padding:16px}
-
-/* Parceiros e produtos */
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
-.pill{display:inline-flex;align-items:center;min-height:28px;padding:0 11px;border-radius:99px;background:var(--l);font-size:13px;font-weight:700}
-.pill.off{background:#F7DCD8;color:var(--red)}.pill.on{background:#FFE3D9}
-.det{display:grid;gap:4px;font-size:14px;color:var(--t)}.det b{color:var(--k);font-weight:700}
-.pr{grid-template-columns:76px 1fr;align-items:start;gap:14px 16px}
-.pr.inativo .th,.pr.inativo .pr-i{opacity:.55}
-.th{width:76px;height:76px;border-radius:16px;object-fit:contain;background:var(--l);padding:6px}
-.pr-i{min-width:0}.pr-i .meta{margin-top:3px}
-.pr-a{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.pr-a .del{margin-left:auto;color:var(--red)}
-.sw{display:inline-flex;align-items:center;gap:10px;min-height:40px;padding:0 14px 0 8px;border-radius:99px;background:var(--l);font-size:14px;font-weight:700}
-.sw i{position:relative;width:38px;height:22px;border-radius:99px;background:#BDBDC4;transition:background .2s}
-.sw i::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s var(--ease)}
-.sw[aria-checked="true"] i{background:#1E9E5A}.sw[aria-checked="true"] i::after{transform:translateX(16px)}
-.sw:disabled{opacity:.6}
-
-/* Editor de produto */
-dialog.grande{max-width:640px;padding:0;overflow:hidden}
-dialog.grande form{display:flex;flex-direction:column;max-height:calc(100dvh - 24px)}
-.pd-h,.pd-f{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;flex:none}
-.pd-h{border-bottom:1px solid var(--line)}.pd-f{border-top:1px solid var(--line);justify-content:flex-end}
-.pd-b{padding:18px 20px;overflow-y:auto;display:grid;gap:14px}
-.pd-b .g{display:grid;gap:6px;align-content:start}.pd-b .l{margin:0}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.pd-b textarea.in{resize:vertical;line-height:1.45}.pd-b select.in{padding-right:10px}
-.dica{margin:-6px 0 0;font-size:13px;color:var(--t)}.pd-b .g .dica{margin:0}
-.cont{font-size:12px;color:var(--t);text-align:right;min-height:1em}
-.foto{display:flex;align-items:center;gap:14px}.foto img{width:96px;height:96px;object-fit:contain;border-radius:16px;background:var(--l);padding:6px;flex:none}
-.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
-.vh:focus-visible+label{outline:3px solid var(--k);outline-offset:3px}
-.rep{display:grid;gap:10px}
-.lin{display:grid;grid-template-columns:1fr auto;gap:8px;padding:10px;border-radius:14px;background:var(--l)}
-.lin .campos{display:grid;gap:8px}.lin .in{min-height:44px;background:#fff}
-.lin .campos.dois{grid-template-columns:1fr 110px}
-.lin .x{align-self:start;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--red);font-size:20px;font-weight:700}
-.marcas{align-items:center}
-.ck2{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:700;font-size:15px;cursor:pointer}
-.ck2 input{width:22px;height:22px;accent-color:var(--k);flex:none}
-@media(max-width:560px){.abas{width:100%}.aba{flex:1;padding:0 8px}.ctl .tools .in{flex:1 1 100%}.ctl .tools .btn{flex:1 1 0}.g2{grid-template-columns:1fr}.lin .campos.dois{grid-template-columns:1fr 90px}.pr{grid-template-columns:64px 1fr}.th{width:64px;height:64px}.pr-a .del{margin-left:0}dialog.grande{width:100%;max-width:100%;border-radius:20px 20px 0 0;margin:auto 0 0}}
-
-.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:9;max-width:calc(100vw - 32px);padding:13px 20px;border-radius:99px;background:var(--w);box-shadow:0 0 0 2px var(--k);font-size:15px;font-weight:500;transform:translate(-50%,160%);visibility:hidden;transition:transform .4s var(--ease),visibility 0s .4s}
-.toast.on{transform:translate(-50%,0);visibility:visible;transition-delay:0s}
-@media(max-width:560px){.c .r1{flex-direction:column}.acts .del{margin-left:0}.tools{flex-wrap:wrap}.tools .in{flex:1 1 100%}.tools .btn{flex:1}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap">
+<link rel="stylesheet" href="painel.css">
 </head>
 <body>
 
 <section id="login" hidden>
-  <div class="card">
-    <div class="top"><img src="../fav.png" alt=""><span class="tag">Painel interno</span></div>
+  <div class="caixa">
+    <div class="logo"><img src="img/logo.png" alt=""><span>SMART SHIELD</span></div>
     <h1>Painel do site</h1>
     <p class="sub">Entre com seu e-mail e senha, ou peça um link de acesso por e-mail.</p>
     <form id="lf" novalidate>
@@ -195,8 +33,8 @@ dialog.grande form{display:flex;flex-direction:column;max-height:calc(100dvh - 2
 </section>
 
 <section id="cod" class="tela" hidden>
-  <div class="card">
-    <div class="top"><img src="../fav.png" alt=""><span class="tag">Painel interno</span></div>
+  <div class="caixa">
+    <div class="logo"><img src="img/logo.png" alt=""><span>SMART SHIELD</span></div>
     <h1 id="cod-h">Código de segurança</h1>
     <p class="sub" id="cod-p"></p>
     <div id="cod-novo" hidden>
@@ -214,20 +52,24 @@ dialog.grande form{display:flex;flex-direction:column;max-height:calc(100dvh - 2
 </section>
 
 <div id="app" hidden>
-  <div class="wrap">
-    <header class="card">
-      <div class="head">
-        <div><span class="tag">Painel interno</span><h1>Painel do site</h1></div>
-        <div class="who"><span id="quem"></span><button class="btn soft sm" id="sair" type="button">Sair</button></div>
-      </div>
-      <div class="abas" role="tablist" aria-label="Seções do painel">
-        <button class="aba" role="tab" id="t-parceiros" data-aba="parceiros" aria-controls="p-parceiros" aria-selected="true">Parceiros</button>
-        <button class="aba" role="tab" id="t-catalogo" data-aba="catalogo" aria-controls="p-catalogo" aria-selected="false" tabindex="-1">Catálogo</button>
-      </div>
-    </header>
+  <header class="topo">
+    <div class="logo"><img src="img/logo.png" alt=""><span>SMART SHIELD</span></div>
+    <div class="abas" role="tablist" aria-label="Seções do painel">
+      <button class="aba" role="tab" id="t-parceiros" data-aba="parceiros" aria-controls="p-parceiros" aria-selected="true">Parceiros</button>
+      <button class="aba" role="tab" id="t-catalogo" data-aba="catalogo" aria-controls="p-catalogo" aria-selected="false" tabindex="-1">Catálogo</button>
+    </div>
+    <div class="who"><span id="quem"></span><button class="btn soft sm" id="sair" type="button">Sair</button></div>
+  </header>
+  <main>
+    <section class="abre" aria-labelledby="ab-t">
+      <div class="trilha"><span>Painel do site</span><span aria-hidden="true">›</span><b id="ab-n"></b></div>
+      <h1 id="ab-t"></h1>
+      <p class="sub" id="ab-s"></p>
+      <ul class="resumo" id="ab-r" aria-live="polite"></ul>
+    </section>
 
-    <section id="p-parceiros" role="tabpanel" aria-labelledby="t-parceiros">
-      <div class="card ctl">
+    <section class="sec" id="p-parceiros" role="tabpanel" aria-labelledby="t-parceiros">
+      <div class="ctl">
         <div class="stats" id="pc-chips" role="group" aria-label="Filtrar por status"></div>
         <div class="tools">
           <input class="in" id="pc-busca" type="search" placeholder="Buscar por nome, cidade ou contato" aria-label="Buscar parceiro" autocomplete="off">
@@ -238,8 +80,8 @@ dialog.grande form{display:flex;flex-direction:column;max-height:calc(100dvh - 2
       <p class="foot">Parceiros que se cadastraram em Seja um parceiro, no site.</p>
     </section>
 
-    <section id="p-catalogo" role="tabpanel" aria-labelledby="t-catalogo" hidden>
-      <div class="card ctl">
+    <section class="sec" id="p-catalogo" role="tabpanel" aria-labelledby="t-catalogo" hidden>
+      <div class="ctl">
         <div class="stats" id="pr-chips" role="group" aria-label="Filtrar produtos"></div>
         <div class="tools">
           <input class="in" id="pr-busca" type="search" placeholder="Buscar produto" aria-label="Buscar produto" autocomplete="off">
@@ -248,9 +90,9 @@ dialog.grande form{display:flex;flex-direction:column;max-height:calc(100dvh - 2
         </div>
       </div>
       <div class="lista" id="pr-lista" aria-live="polite"></div>
-      <p class="foot">Produto desativado some do site, mas continua aqui. Excluir apaga de vez.</p>
+      <p class="foot">Um produto fora do site continua guardado aqui. Excluir apaga de vez.</p>
     </section>
-  </div>
+  </main>
 </div>
 
 <dialog id="pdlg" class="grande" aria-labelledby="pdlg-t">
@@ -267,7 +109,7 @@ dialog.grande form{display:flex;flex-direction:column;max-height:calc(100dvh - 2
       <div class="g2">
         <div class="g"><label class="l" for="pf-badge">Selo (texto curto)</label><input class="in" id="pf-badge" maxlength="40" placeholder="Ex.: MAIS VENDIDA" autocomplete="off"></div>
         <div class="g"><label class="l" for="pf-cor">Cor do selo</label>
-          <select class="in" id="pf-cor"><option value="badge-comum">Comum</option><option value="badge-destaque">Destaque</option><option value="badge-premium">Premium</option></select></div>
+          <select class="in" id="pf-cor"><option value="badge-comum">Cinza</option><option value="badge-destaque">Dourado</option><option value="badge-premium">Laranja</option></select></div>
       </div>
       <div class="g"><label class="l" for="pf-desc">Descrição curta (aparece no catálogo)</label><textarea class="in" id="pf-desc" maxlength="300" rows="2"></textarea><span class="cont" id="pf-desc-c"></span></div>
       <div class="g"><label class="l" for="pf-sub">Texto de apresentação (topo da página do produto)</label><textarea class="in" id="pf-sub" maxlength="600" rows="3"></textarea><span class="cont" id="pf-sub-c"></span></div>
@@ -284,7 +126,7 @@ dialog.grande form{display:flex;flex-direction:column;max-height:calc(100dvh - 2
       <div class="g"><span class="l">Indicadores de 0 a 100 (até 8)</span><div id="pf-stat" class="rep"></div><button type="button" class="btn soft sm" id="pf-stat-add">Adicionar indicador</button></div>
       <div class="g2 marcas">
         <label class="ck2"><input type="checkbox" id="pf-dest"><span>Mostrar na página inicial</span></label>
-        <label class="ck2"><input type="checkbox" id="pf-ativo" checked><span>Ativo (aparece no site)</span></label>
+        <label class="ck2"><input type="checkbox" id="pf-ativo" checked><span>Aparece no site</span></label>
       </div>
       <p class="err" id="pf-err" role="alert"></p>
     </div>

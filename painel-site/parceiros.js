@@ -10,6 +10,8 @@ const NOME_INTERESSE={aluguel:'Aluguel de máquina',venda:'Compra de máquina',i
 let parc=[],pcFiltro='todos',pcTermo='';
 
 ABAS.parceiros={
+  nome:'Parceiros',titulo:'Quem quer vender Smart Shield.',sub:'Lojistas que se cadastraram pelo site. Chame no WhatsApp e acompanhe cada conversa.',
+  resumo:()=>parc.length?[[parc.length,parc.length===1?'cadastro':'cadastros'],[parc.filter(p=>p.status==='novo').length,'para responder'],[parc.filter(p=>p.status==='fechado').length,parc.filter(p=>p.status==='fechado').length===1?'fechado':'fechados']]:[],
   carregar:carregarParceiros,
   limpar:()=>{parc=[];pcFiltro='todos';pcTermo='';$('#pc-busca').value='';$('#pc-lista').replaceChildren();$('#pc-chips').replaceChildren()}
 };
@@ -31,6 +33,7 @@ function chipsParceiros(){
     if(cor){const d=el('span',{class:'dot'});d.style.setProperty('--c',cor);c.append(d)}
     c.append(nome,el('i',{text:String(n[v])}));return c;
   }));
+  if(abaAtual==='parceiros')abertura();
 }
 
 function desenharParceiros(){
@@ -48,7 +51,7 @@ function desenharParceiros(){
 // contato pode ser telefone ou e-mail
 function linkContato(p){
   const c=p.contato.trim();
-  if(c.includes('@'))return {href:'mailto:'+encodeURIComponent(c).replace('%40','@'),texto:'E-mail',icone:'nt'};
+  if(c.includes('@'))return {href:'mailto:'+encodeURIComponent(c).replace('%40','@'),texto:'E-mail',icone:'em'};
   let d=c.replace(/\D/g,'');
   if(d.length<10||d.length>13)return null;
   if(!(d.startsWith('55')&&d.length>=12))d='55'+d;
