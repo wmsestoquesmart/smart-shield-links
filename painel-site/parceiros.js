@@ -1,9 +1,9 @@
 /* ---------- Parceiros (cadastros do site) ---------- */
 const STATUS_P=[
-  ['novo','Novo','#FF4000','Acabou de se cadastrar'],
-  ['em_contato','Em contato','#2F6FED','Estamos conversando'],
-  ['fechado','Fechado','#1E9E5A','Virou parceiro'],
-  ['descartado','Descartado','#9A9A9A','Não vai seguir']
+  ['novo','Novo','#F4510B','Acabou de se cadastrar'],
+  ['em_contato','Em contato','#111111','Estamos conversando'],
+  ['fechado','Fechado','#1F7A5C','Virou parceiro'],
+  ['descartado','Descartado','#B4B7B9','Não vai seguir']
 ];
 const STP=Object.fromEntries(STATUS_P.map(([v,n,c,d])=>[v,{n,c,d}]));
 const NOME_INTERESSE={aluguel:'Aluguel de máquina',venda:'Compra de máquina',insumos:'Insumos'};
