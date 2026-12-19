@@ -74,6 +74,7 @@ textarea.in{resize:vertical;line-height:1.5}
 
 /* Abertura */
 .abre{padding:124px 8% 44px;background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.8) 60%,var(--bg)),url("img/hero.webp") center 35%/cover no-repeat}
+.abre[data-aba="parceiros"]{background-image:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.76) 60%,var(--bg)),url("img/parceiros.webp");background-position:center}
 .trilha{display:flex;gap:10px;font-size:15px;color:var(--t3)}.trilha b{color:#fff;font-weight:400}
 .abre h1{margin:14px 0 12px;font-size:clamp(42px,6.2vw,72px);line-height:1.05;font-weight:700;letter-spacing:-.02em}
 .abre .sub{max-width:560px;color:var(--t2);font-size:18px;line-height:1.6}

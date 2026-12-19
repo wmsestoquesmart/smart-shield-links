@@ -135,7 +135,7 @@ const ABAS={}; // cada seção se registra aqui: parceiros.js e catalogo.js
 let abaAtual='parceiros';
 // título, texto e números da abertura mudam conforme a seção
 function abertura(){
-  const a=ABAS[abaAtual];
+  const a=ABAS[abaAtual];$('.abre').dataset.aba=abaAtual;
   $('#ab-n').textContent=a.nome;$('#ab-t').textContent=a.titulo;$('#ab-s').textContent=a.sub;
   $('#ab-r').replaceChildren(...a.resumo().map(([n,t])=>el('li',{},el('b',{text:String(n)}),t)));
 }
