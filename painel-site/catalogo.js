@@ -1,5 +1,5 @@
 /* ---------- Catálogo de produtos ---------- */
-const SITE_BASE='https://wmsestoquesmart.github.io/smart-shield-v2/';
+const SITE_BASE='https://eerodss.github.io/smart-shield/';
 const PASTA_FOTOS=SUPABASE_URL+'/storage/v1/object/public/produtos/';
 const COR_SELO=['badge-comum','badge-destaque','badge-premium'];
 const CATS={peliculas:'Películas',maquinas:'Máquinas',acessorios:'Acessórios'};
