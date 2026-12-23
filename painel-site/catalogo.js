@@ -1,5 +1,5 @@
 /* ---------- Catálogo de produtos ---------- */
-const SITE_BASE='https://eerodss.github.io/smart-shield/';
+const SITE_BASE='https://smart-shield-zeta.vercel.app/';
 const PASTA_FOTOS=SUPABASE_URL+'/storage/v1/object/public/produtos/';
 const COR_SELO=['badge-comum','badge-destaque','badge-premium'];
 const CATS={peliculas:'Películas',maquinas:'Máquinas',acessorios:'Acessórios'};
@@ -28,6 +28,8 @@ async function carregarProdutos(){
 $('#pr-atu').addEventListener('click',carregarProdutos);
 $('#pr-busca').addEventListener('input',e=>{prTermo=e.target.value;desenharProdutos()});
 $('#pr-novo').addEventListener('click',()=>abrirEditor(null));
+// as portas do topo filtram a lista, como no site
+for(const b of document.querySelectorAll('.porta'))b.addEventListener('click',()=>{prFiltro=b.dataset.cat;desenharProdutos();$('#p-catalogo').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
 
 function chipsProdutos(){
   const n={todos:prods.length,inativos:prods.filter(p=>!p.ativo).length};
@@ -55,11 +57,11 @@ function desenharProdutos(){
 function cartaoProduto(p){
   const c=el('article',{class:'c pr'+(p.ativo?'':' inativo'),'aria-label':p.nome});
   const img=el('img',{alt:'',loading:'lazy'});img.src=urlFoto(p.imagem);
-  const selos=el('div',{class:'selos'});
-  if(p.badge)selos.append(el('span',{class:'selo '+(COR_SELO.includes(p.badge_class)?p.badge_class:''),text:p.badge}));
-  if(!p.ativo)selos.append(el('span',{class:'selo off',text:'Fora do site'}));
-  else if(p.destaque)selos.append(el('span',{class:'selo casa',text:'No início'}));
-  c.append(selos,el('div',{class:'foto-p'},img),el('div',{class:'pr-i'},
+  const palco=el('div',{class:'foto-p'},img);
+  if(!p.ativo)palco.append(el('span',{class:'lugar off',text:'Fora do site'}));
+  else if(p.destaque)palco.append(el('span',{class:'lugar',text:'No início'}));
+  c.append(palco,el('div',{class:'pr-i'},
+    ...(p.badge?[el('div',{class:'selo '+(COR_SELO.includes(p.badge_class)?p.badge_class:''),text:p.badge})]:[]),
     el('h3',{class:'nm',text:p.nome}),
     el('p',{class:'desc',text:p.descricao}),
     el('div',{class:'meta',text:CATS[p.categoria]||p.categoria})));
