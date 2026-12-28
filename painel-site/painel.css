@@ -113,14 +113,14 @@ textarea.in{resize:vertical;line-height:1.5}
 .porta img{position:absolute;aspect-ratio:1;filter:drop-shadow(0 10px 10px rgba(0,0,0,.5));transition:transform .8s var(--suave)}
 .porta span{position:absolute;left:18px;bottom:16px;font-size:clamp(16px,1.6vw,24px);font-weight:700;letter-spacing:-.02em}
 .porta[data-cat="peliculas"] img{width:80%}
-.porta[data-cat="peliculas"] img:nth-child(1){top:2%;left:-14%;rotate:-9deg}
-.porta[data-cat="peliculas"] img:nth-child(2){top:4%;left:36%;rotate:9deg}
-.porta[data-cat="peliculas"] img:nth-child(3){top:14%;left:10%;rotate:-2deg}
+.porta[data-cat="peliculas"] img:nth-child(1){top:1%;left:-9%;rotate:-7deg}
+.porta[data-cat="peliculas"] img:nth-child(2){top:4%;left:33%;rotate:7deg}
+.porta[data-cat="peliculas"] img:nth-child(3){top:19%;left:9%;rotate:-2deg}
 .porta[data-cat="maquinas"],.porta[data-cat="maquinas"]:hover{background:var(--o);color:var(--tinta)}
 .porta[data-cat="maquinas"] img{top:-62%;left:-8%;width:290%;filter:none;background:linear-gradient(#1a1a1a,#1a1a1a) 45.3% 54.7%/9.9% 6.2% no-repeat;-webkit-mask-image:linear-gradient(#000 71%,transparent 74%);mask-image:linear-gradient(#000 71%,transparent 74%)}
-.porta[data-cat="acessorios"] img:nth-child(1){top:-4%;left:2%;width:84%}
-.porta[data-cat="acessorios"] img:nth-child(2){top:16%;left:36%;width:66%;rotate:-26deg}
-.porta[data-cat="acessorios"] img:nth-child(3){top:8%;left:-14%;width:92%;rotate:-5deg}
+.porta[data-cat="acessorios"] img:nth-child(1){top:-6%;left:6%;width:88%}
+.porta[data-cat="acessorios"] img:nth-child(2){top:24%;left:34%;width:66%;rotate:-26deg}
+.porta[data-cat="acessorios"] img:nth-child(3){top:19%;left:-11%;width:82%;rotate:-5deg}
 @media(hover:hover){.porta:hover{transform:translateY(-6px);background:#262626}.porta:hover img{transform:scale(1.05)}}
 
 /* Categorias em texto grande e busca */
