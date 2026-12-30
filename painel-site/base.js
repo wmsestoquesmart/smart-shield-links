@@ -36,6 +36,8 @@ const limpar=()=>{fechar(false);for(const a of Object.values(ABAS))a.limpar();$(
 // scope local: sair do painel não derruba a mesma conta em outros sistemas
 const sair=()=>sb.auth.signOut({scope:'local'});
 async function negar(msg){await sair();$('#le').textContent=msg;tela('login')}
+// as abas ficam em arquivos carregados depois deste
+const tudoCarregado=new Promise(ok=>document.readyState==='loading'?document.addEventListener('DOMContentLoaded',ok,{once:true}):ok());
 async function mostrar(sessao){
   if(!sessao){tela('login');return}
   const {data:ok,error}=await sb.rpc('eh_equipe');
@@ -44,6 +46,7 @@ async function mostrar(sessao){
   if(e2)return negar('Não foi possível verificar o acesso. Tente de novo.');
   if(nivel.currentLevel!=='aal2')return pedirCodigo();
   $('#quem').textContent=sessao.user.email;
+  await tudoCarregado; // sem isto, quem já está logado podia abrir o painel vazio
   tela('app');aba(location.hash.slice(1));
 }
 
