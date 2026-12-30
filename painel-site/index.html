@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
-<link rel="stylesheet" href="painel.css?v=9">
+<link rel="stylesheet" href="painel.css?v=10">
 </head>
 <body>
 
@@ -59,6 +59,7 @@
     <div class="abas" role="tablist" aria-label="Seções do painel">
       <button class="aba" role="tab" id="t-parceiros" data-aba="parceiros" aria-controls="p-parceiros" aria-selected="true">Parceiros</button>
       <button class="aba" role="tab" id="t-catalogo" data-aba="catalogo" aria-controls="p-catalogo" aria-selected="false" tabindex="-1">Catálogo</button>
+      <button class="aba" role="tab" id="t-contatos" data-aba="contatos" aria-controls="p-contatos" aria-selected="false" tabindex="-1">Contatos</button>
     </div>
     <div class="who"><span id="quem"></span><button class="btn soft sm" id="sair" type="button">Sair</button></div>
   </header>
@@ -100,6 +101,17 @@
         <div><button class="btn soft" id="pr-atu" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6"/></svg>Atualizar</button><button class="btn" id="pr-novo" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Novo produto</button></div>
       </div>
       <div class="lista" id="pr-lista" aria-live="polite"></div>
+    </section>
+
+    <section class="sec" id="p-contatos" role="tabpanel" aria-labelledby="t-contatos" hidden>
+      <div class="ctl">
+        <div class="stats" id="ct-chips" role="group" aria-label="Escolher o período"></div>
+      </div>
+      <div class="base">
+        <p>Tocar no botão não garante que a mensagem foi enviada. A mesma pessoa conta uma vez por produto em cada visita.</p>
+        <div><button class="btn soft" id="ct-atu" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6"/></svg>Atualizar</button></div>
+      </div>
+      <div id="ct-corpo" aria-live="polite"></div>
     </section>
   </main>
 </div>
@@ -155,5 +167,6 @@
 <script src="base.js?v=7"></script>
 <script src="parceiros.js?v=7"></script>
 <script src="catalogo.js?v=7"></script>
+<script src="contatos.js?v=1"></script>
 </body>
 </html>
